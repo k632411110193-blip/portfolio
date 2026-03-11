@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Thị Nguyệt Minh · Portfolio</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf7f4;
+            color: #2b3a4a;
+            line-height: 1.6;
+        }
+
+        :root {
+            --bg: #faf7f4;
+            --card: #ffffff;
+            --text: #2b3a4a;
+            --text-light: #5e6f82;
+            --border: #e7dfd8;
+            --accent: #9f9b93;
+            --accent-light: #d6cfc7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--card);
+            border-radius: 60px;
+            padding: 0.8rem 2rem;
+            margin: 1.5rem 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid var(--border);
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-light);
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #2b3a4a;
+            border-bottom-color: var(--accent);
+        }
+
+        /* Page system */
+        .page {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 500;
+            color: #2b3a4a;
+            margin-bottom: 2rem;
+            letter-spacing: -0.3px;
+            border-left: 5px solid var(--accent);
+            padding-left: 1.5rem;
+        }
+
+        /* Profile header */
+        .profile-header {
+.profile-flex{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.profile-photo{
+width:230px;
+height:230px;
+object-fit:cover;
+border-radius:25px;
+border:3px solid var(--border);
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+            background: var(--card);
+            border-radius: 40px;
+            padding: 2.8rem 3rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -15px rgba(0,0,0,0.05);
+        }
+
+        .name {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: -1px;
+            color: #1f2d3c;
+            line-height: 1.1;
+        }
+
+        .subhead {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #6d7f91;
+            margin: 0.5rem 0 1.2rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .contact-bar span {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #4d6275;
+        }
+
+        .contact-bar i {
+            color: var(--accent);
+            width: 1.3rem;
+        }
+
+        /* Grid layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 28px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            transition: 0.2s;
+            height: fit-content;
+        }
+
+        .card:hover {
+            border-color: #cbc1b7;
+        }
+
+        .interest-tag {
+            background: #f0eae5;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            color: #3d5063;
+            display: inline-block;
+            margin: 0.3rem;
+            border: 1px solid #ddd3cb;
+        }
+
+        .skill-item {
+            margin-bottom: 1.2rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            color: #2f4052;
+            margin-bottom: 0.3rem;
+        }
+
+        .progress {
+            height: 6px;
+            background: #e4dbd3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+        }
+
+        .timeline-item {
+            margin-bottom: 2.2rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2b3a4a;
+        }
+
+        .timeline-sub {
+            font-weight: 500;
+            color: #6c7e92;
+            font-size: 0.95rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0.2rem 0 0.5rem;
+        }
+
+        .timeline-sub i {
+            color: #a5978b;
+            width: 1rem;
+        }
+
+        .timeline-desc {
+            color: #4c6175;
+            font-size: 0.95rem;
+            margin-left: 0.5rem;
+            padding-left: 1rem;
+            border-left: 2px solid var(--accent-light);
+        }
+
+        .achievement-list {
+            list-style: none;
+        }
+
+        .achievement-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #3d4f62;
+        }
+
+        .achievement-list li::before {
+            content: "—";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+
+        .badge {
+            background: #efe9e3;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #506072;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+        .info-list li {
+            margin-bottom: 1.2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .info-list i {
+            color: var(--accent);
+            width: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3.5rem;
+            padding: 1.5rem 0 0.5rem;
+            color: #919faE;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 750px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .name { font-size: 2.8rem; }
+            nav { margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <ul class="nav-links">
+        <li><a href="#" class="nav-item active" data-page="home">Home</a></li>
+        <li><a href="#" class="nav-item" data-page="experience">Experience</a></li>
+        <li><a href="#" class="nav-item" data-page="achievements">Achievements</a></li>
+        <li><a href="#" class="nav-item" data-page="contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <!-- PAGE 1: HOME -->
+    <div id="home" class="page active-page"><div class="profile-header">
+
+<div class="profile-flex">
+
+<div>
+<div class="name">Nguyễn Thị Nguyệt Minh</div>
+<div class="subhead">Second-year Student · International Business Economics · Foreign Trade University</div>
+
+<div class="contact-bar">
+<span><i class="fas fa-cake-candles"></i> 23.02.2006</span>
+<span><i class="fas fa-map-pin"></i> Đô Lương, Nghệ An</span>
+<span><i class="far fa-envelope"></i> nminh.wk@gmail.com</span>
+</div>
+</div>
+
+<img src="profile.jpg.jpg" class="profile-photo">
+
+</div>
+
+</div>
+
+        <div class="grid-2">
+            <!-- LEFT: about + languages -->
+            <div class="card">
+                <h3 style="font-weight: 500; margin-bottom: 1.2rem; color: #3b5267;">About me</h3>
+                <p style="color: #506477; margin-bottom: 1.8rem;">A second-year student majoring in International Business Economics at FTU. Former student of Russian Specialization at Phan Boi Chau High School for the Gifted. Passionate about finance, business analysis, and continuous self-development. Aspiring to become a Financial Analyst with strong analytical and communication skills.</p>
+                <h4 style="margin: 1.5rem 0 0.8rem; font-weight: 500;">Languages</h4>
+                <div>
+                    <span class="interest-tag">English (fluent)</span>
+                    <span class="interest-tag">Russian (conversational)</span>
+                    <span class="interest-tag">Vietnamese (native)</span>
+                </div>
+                <h4 style="margin: 1.5rem 0 0.8rem; font-weight: 500;">Interests</h4>
+                <div>
+                    <span class="interest-tag">Finance & Investment</span>
+                    <span class="interest-tag">Business Analysis</span>
+                    <span class="interest-tag">Corporate Strategy</span>
+                    <span class="interest-tag">Badminton</span>
+                    <span class="interest-tag">Travel</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: education + quick skills -->
+            <div>
+                <div class="card" style="margin-bottom: 2rem;">
+                    <h3 style="font-weight: 500; margin-bottom: 1.2rem;">Education</h3>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Foreign Trade University (Hanoi)</div>
+                        <div class="timeline-sub"><i class="fas fa-calendar"></i> 2024 – 2028 · International Business Economics</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-title">Phan Boi Chau High School for the Gifted</div>
+                        <div class="timeline-sub"><i class="fas fa-calendar"></i> 2021 – 2024 · Russian Language Specialization</div>
+                        <div class="timeline-desc">12 years as class monitor; active in Youth Union.</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-weight: 500; margin-bottom: 1.2rem;">Core skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Excel / Google Sheets</span> <span>85%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width:85%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>PowerPoint / Canva</span> <span>80%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width:80%"></div></div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header"><span>Communication & Presentation</span> <span>90%</span></div>
+                        <div class="progress"><div class="progress-bar" style="width:90%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2: EXPERIENCE -->
+    <div id="experience" class="page">
+        <h2 class="section-title">Experience & Activities</h2>
+        
+        <!-- VNDIRECT Internship -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="timeline-item">
+                <div class="timeline-title">Intern · VNDIRECT Securities Corporation</div>
+                <div class="timeline-sub"><i class="fas fa-calendar"></i> 2025 – present · Hanoi</div>
+                <ul class="achievement-list" style="margin-top: 0.8rem;">
+                    <li>Support research team in collecting and updating financial data for listed companies.</li>
+                    <li>Assist in preparing daily market summaries and sector analysis reports.</li>
+                    <li>Participate in building financial models under supervision of senior analysts.</li>
+                    <li>Attend client meetings and contribute to presentations.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mei Educational -->
+        <div class="card" style="margin-bottom: 2rem;">
+            <div class="timeline-item">
+                <div class="timeline-title">Head of Marketing & Sales</div>
+                <div class="timeline-sub"><i class="fas fa-calendar"></i> 2023 · Mei Educational Organization</div>
+                <ul class="achievement-list">
+                    <li>Led a team of 8 to design marketing campaigns for 9th-grade entrance exam courses.</li>
+                    <li>Increased enrollment by 25% through targeted social media and school outreach.</li>
+                    <li>Organized online and offline events to support students from underprivileged backgrounds.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Clubs & Volunteer -->
+        <div class="grid-2" style="margin-top: 1rem;">
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">Clubs & Leadership</h4>
+                <ul class="achievement-list">
+                    <li><strong>Phan Bookaholic Club</strong> – active member, organized book donation drives.</li>
+                    <li><strong>Phan Debate Club</strong> – participated in inter-school debate competitions.</li>
+                    <li><strong>Class monitor</strong> for 12 consecutive years (primary through high school).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4 style="margin-bottom: 1rem;">Volunteering</h4>
+                <ul class="achievement-list">
+                    <li><strong>"For Children's Smiles" 2022</strong> – volunteer at SOS Village Vinh; organized recreational activities for children.</li>
+                    <li><strong>Youth Union</strong> – active member in school and district committees.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: ACHIEVEMENTS -->
+    <div id="achievements" class="page">
+        <h2 class="section-title">Achievements</h2>
+        
+        <div class="card">
+            <ul class="achievement-list">
+                <li><strong>Consolation Prize</strong> – National Excellent Student Competition (Russian), 2023</li>
+                <li><strong>First Prize</strong> – Provincial Excellent Student Competition (Russian), 2023-2024</li>
+            </ul>
+            <div style="margin-top: 1.5rem;">
+                <span class="badge">HSGQG 2023</span>
+                <span class="badge">Provincial 1st 2024</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: CONTACT -->
+    <div id="contact" class="page">
+        <h2 class="section-title">Contact & Profiles</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Get in touch</h3>
+                <ul class="info-list">
+                    <li><i class="far fa-envelope"></i> nminh.wk@gmail.com</li>
+                    <li><i class="fab fa-linkedin"></i> linkedin.com/in/nguyetminh</li>
+                    <li><i class="fab fa-github"></i> github.com/nguyetminh</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="margin-bottom: 1.5rem;">Additional info</h3>
+                <p><strong>Date of birth:</strong> 23 February 2006</p>
+                <p><strong>Hometown:</strong> Đô Lương, Nghệ An</p>
+                <p><strong>Languages:</strong> Vietnamese (native), English (fluent), Russian (conversational)</p>
+                <p style="margin-top: 1.2rem;"><i class="fas fa-badminton"></i> Badminton · <i class="fas fa-book"></i> Reading · <i class="fas fa-globe"></i> Travel</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <span>© 2026 Nguyễn Thị Nguyệt Minh · Professional Portfolio · All rights reserved.</span>
+    </footer>
+</div>
+
+<!-- Navigation Script -->
+<script>
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            navItems.forEach(nav => nav.classList.remove('active'));
+            pages.forEach(page => page.classList.remove('active-page'));
+            this.classList.add('active');
+            const pageId = this.getAttribute('data-page');
+            document.getElementById(pageId).classList.add('active-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    });
+</script>
+</body>
+</html>
